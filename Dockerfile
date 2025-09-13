@@ -1,0 +1,20 @@
+FROM python:3.11
+
+WORKDIR /app
+COPY . .
+
+RUN pip install -r requirements.txt
+
+
+
+
+
+
+
+# Set the environment variable OPENAI_API_KEY to empty string
+ENV OPENAI_API_KEY=skills-network
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+# -----------------------------------------------------------------
+
+CMD ["python", "-u", "server.py"]
